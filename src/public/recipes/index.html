@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <script
+            src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js"
+            integrity="sha384-/TgkGk7p307TH7EXJDuUlgG3Ce1UVolAOFopFekQkkXihi5u/6OCvVKyz1W+idaz"
+            crossorigin="anonymous"
+        ></script>
+    </head>
+    <body>
+        <header style="border-bottom: 1px #444444">
+            <nav style="display: flex; justify-content: space-between">
+                <a href="/">Home</a>
+                <a href="/recipes/">Recipes</a>
+            </nav>
+        </header>
+        <main>
+            <h1>Recipes</h1>
+            <div id="recipes">
+                <div
+                    hx-get="/api/recipes/"
+                    hx-swap="outerHTML"
+                    hx-trigger="load"
+                >
+                    <span id="htmx-indicator">Loading...</span>
+                </div>
+                <br />
+            </div>
+            <button hx-get="/api/recipes/new" hx-target="#recipes">
+                + New
+            </button>
+        </main>
+        <script>
+            document.addEventListener("DOMContentLoaded", (event) => {
+                htmx.config.selfRequestsOnly = false;
+            });
+        </script>
+    </body>
+</html>

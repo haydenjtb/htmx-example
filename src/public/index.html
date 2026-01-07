@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <script
+            src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js"
+            integrity="sha384-/TgkGk7p307TH7EXJDuUlgG3Ce1UVolAOFopFekQkkXihi5u/6OCvVKyz1W+idaz"
+            crossorigin="anonymous"
+        ></script>
+        <style>
+            button {
+                margin: 1.5rem 0;
+                padding: 0.75rem 0.5rem;
+                font-size: 1.25rem;
+                border-radius: 50px;
+            }
+        </style>
+    </head>
+    <body>
+        <header style="border-bottom: 1px #444444">
+            <nav style="display: flex; justify-content: space-between">
+                <a href="/">Home</a>
+                <a href="/recipes/">Recipes</a>
+            </nav>
+        </header>
+        <main>
+            <button hx-get="/button">Replace This Content</button>
+            <br />
+            <button hx-get="/hello" hx-target="#content">
+                Replace Content Below
+            </button>
+            <br />
+            <div
+                id="content"
+                style="padding: 4px; border: 1px solid red; width: 300px"
+            ></div>
+            <br />
+            <button hx-get="/button" hx-swap="outerHTML">
+                Replace This Whole Button
+            </button>
+            <br />
+            <button hx-get="/button" hx-swap="outerHTML transition:true">
+                This has a transition on swap
+            </button>
+            <br />
+            <button hx-get="/button" hx-trigger="mouseenter">
+                Replace This by Hover
+            </button>
+            <br />
+            <button hx-get="/button" hx-trigger="click[shiftKey]">
+                Hold down Shift and Click
+            </button>
+            <br />
+            <button hx-get="/loaded" hx-trigger="load">Loaded</button>
+            <br />
+            <button hx-get="/button-long" hx-trigger="every 5s">
+                This reloads every 5 seconds
+                <span id="htmx-indicator">Loading...</span>
+            </button>
+        </main>
+        <script>
+            document.addEventListener("DOMContentLoaded", (event) => {
+                htmx.config.selfRequestsOnly = false;
+            });
+        </script>
+    </body>
+</html>
