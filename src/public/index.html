@@ -56,6 +56,54 @@
                 This reloads every 5 seconds
                 <span id="htmx-indicator">Loading...</span>
             </button>
+            <div style="display: flex; justify-content: space-between">
+                <button hx-get="/button-oob" hx-target="#first-swap">
+                    Out of Band Swaps
+                </button>
+                <span id="first-swap">This is the first swap</span>
+                <div id="button-oob">
+                    This gets swapped separately from the same command!
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between">
+                <button hx-get="/button-oob2" hx-target="#first-swap2">
+                    Out of Band Swaps
+                </button>
+                <span id="first-swap2">This is the first swap</span>
+                <div id="button-oob2">
+                    This gets swapped separately from the same command!
+                    <div
+                        id="reserved"
+                        style="padding: 1rem; border: 1px solid red"
+                    >
+                        This will be reserved!
+                    </div>
+                </div>
+            </div>
+            <br />
+            <button
+                hx-get="/swap-select"
+                hx-select="#select"
+                hx-target="#swap-select"
+            >
+                This one only selects a small subset of the response to swap!
+            </button>
+            <div id="swap-select"></div>
+            <button
+                hx-get="/swap-select"
+                hx-select="#not-selected"
+                hx-target="#swap-select2"
+            >
+                This gets the rest of the content not selected!
+            </button>
+            <div id="swap-select2"></div>
+            <br />
+            <button
+                hx-get="/button"
+                hx-confirm="Are you sure you want to swap this HTML?"
+            >
+                This one will ask you to confirm before you submit!
+            </button>
         </main>
         <script>
             document.addEventListener("DOMContentLoaded", (event) => {
